@@ -1,0 +1,11 @@
+{
+  "name": "jeopardy-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:windows": "node scripts/build-windows.mjs",
+    "dev": "node scripts/preview.mjs",
+    "test": "node --test"
+  }
+}

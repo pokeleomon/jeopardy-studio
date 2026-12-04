@@ -1,0 +1,316 @@
+.lightning-editor {
+  display: grid;
+  gap: .75rem;
+  padding: .8rem 1rem 1rem;
+}
+
+.lightning-editor-settings,
+.lightning-editor-item-fields,
+.lightning-editor-options {
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+
+.lightning-editor-settings {
+  grid-template-columns: minmax(0, 1fr) minmax(6.75rem, 27%);
+}
+
+.lightning-editor-items,
+.lightning-team-list,
+.lightning-choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lightning-editor-item {
+  padding: .7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.lightning-editor-item-heading,
+.lightning-editor-order,
+.lightning-editor-add {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.lightning-editor-item-heading {
+  justify-content: space-between;
+  margin-bottom: .4rem;
+}
+
+.lightning-editor-item-heading h3 { font-size: .98rem; }
+.lightning-editor-source, .lightning-editor-options { grid-column: 1 / -1; }
+
+.lightning-editor-source {
+  display: flex;
+  align-items: end;
+  gap: .6rem;
+}
+
+.lightning-editor-source .field { flex: 1; }
+.lightning-editor-source img {
+  width: 3.15rem;
+  height: 2.65rem;
+  object-fit: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.lightning-editor input[type='file'] { min-width: 0; padding: .27rem; }
+.lightning-editor-note { color: var(--muted); font-size: .83rem; }
+.lightning-editor-add { flex-wrap: wrap; }
+
+.lightning-round {
+  --round-spacing: clamp(.6rem, 1.7vw, 1.3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12.5rem, 25vw, 20rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: clamp(25rem, calc(100dvh - 8rem), 55rem);
+  min-height: 0;
+  border: 1px solid var(--board-hostLine);
+  background: var(--board-slide);
+  color: var(--board-slideText);
+}
+
+.presentation-mode .lightning-round {
+  flex: 1;
+  height: auto;
+  border: 0;
+}
+
+.lightning-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: var(--round-spacing);
+  padding: var(--round-spacing);
+}
+
+.lightning-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 31%, transparent);
+  padding-bottom: .4rem;
+}
+
+.lightning-heading h2 {
+  overflow-wrap: anywhere;
+  font: 400 clamp(1.06rem, 2vw, 2rem)/1.17 var(--board-font);
+}
+
+.lightning-heading > span { flex: none; font-size: .89rem; font-variant-numeric: tabular-nums; }
+.lightning-prompt, .lightning-answer {
+  padding: 0 .2rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: clamp(1.05rem, 2.75vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lightning-answer {
+  padding: .5rem .65rem;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  font-size: clamp(.95rem, 1.85vw, 1.8rem);
+}
+
+.lightning-answer span {
+  margin-right: .38rem;
+  text-transform: uppercase;
+  font: 700 clamp(.68rem, 1.05vw, .9rem) var(--body-font);
+  letter-spacing: .03em;
+}
+
+.lightning-content {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lightning-picture {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  container-type: size;
+}
+
+.lightning-picture-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.lightning-picture-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightning-picture-progressive,
+.lightning-picture-progressive img {
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+
+.lightning-cover-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+}
+
+.lightning-cover {
+  margin: -.2px;
+  background: var(--board-header);
+  background: rgb(from var(--board-header) r g b / 1);
+  border: 1px solid var(--board-line);
+}
+
+.lightning-content-audio { overflow: auto; }
+.lightning-content iframe,
+.lightning-video {
+  width: min(100%, 56rem);
+  height: 100%;
+  border: 0;
+}
+
+.lightning-audio { width: min(100%, 32rem); }
+.lightning-content-choice { overflow: auto; }
+.lightning-choices {
+  display: grid;
+  width: min(100%, 51rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.35rem, 1.4vw, 1rem);
+}
+
+.lightning-choices li {
+  display: flex;
+  align-items: center;
+  gap: clamp(.4rem, 1.05vw, .9rem);
+  min-width: 0;
+  min-height: clamp(3rem, 10vw, 7.5rem);
+  padding: clamp(.35rem, 1.1vw, .85rem);
+  border: 1px solid var(--board-line);
+  background: var(--board-tile);
+  color: var(--board-text);
+  overflow-wrap: anywhere;
+  font-size: clamp(.95rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.lightning-choices li > strong {
+  flex: none;
+  width: 2ch;
+  color: var(--board-accent);
+  font-size: .8em;
+  text-align: center;
+}
+
+.lightning-choices .lightning-correct-answer {
+  background: #d9f0df;
+  border-color: #31684a;
+  color: #163e27;
+}
+
+.lightning-choices .lightning-correct-answer > strong { color: inherit; }
+.lightning-choices .icon { margin-left: auto; }
+
+.lightning-scores {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-height: 0;
+  padding: var(--round-spacing);
+  border-left: 1px solid var(--board-scoreLine);
+  background: var(--board-scoreBar);
+  color: var(--lightning-score-ink);
+}
+
+.lightning-score-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2rem .5rem;
+}
+
+.lightning-score-heading h3 { font-size: clamp(1rem, 1.55vw, 1.28rem); }
+.lightning-score-heading > span { font-size: .78rem; white-space: nowrap; }
+.lightning-team-list { overflow: auto; scrollbar-width: thin; }
+.lightning-team + .lightning-team { margin-top: .35rem; }
+
+.lightning-award {
+  display: grid;
+  width: 100%;
+  min-height: 3.25rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .52rem;
+  border: 1px solid var(--board-scoreLine);
+  border-radius: var(--corner);
+  background: var(--lightning-team-fill);
+  color: var(--lightning-team-ink);
+  text-align: left;
+}
+
+.lightning-award:hover:not(:disabled) { background: color-mix(in srgb, var(--lightning-team-fill) 91%, currentColor); }
+.lightning-award:focus-visible { outline-offset: -3px; }
+.lightning-winner .lightning-award { border-color: #337350; box-shadow: inset .22rem 0 #337350; }
+.lightning-team-copy { min-width: 0; overflow-wrap: anywhere; line-height: 1.12; }
+.lightning-team-name { font-weight: 700; }
+.lightning-team-copy small { display: block; margin-top: .23rem; font-size: .72rem; }
+.lightning-award > strong { font-size: clamp(1rem, 2vw, 1.5rem); font-variant-numeric: tabular-nums; }
+.lightning-award .team-photo { width: clamp(1.6rem, 3vw, 2.8rem); height: clamp(1.6rem, 3vw, 2.8rem); }
+
+.lightning-award-summary {
+  flex: none;
+  font-size: .82rem;
+}
+
+.lightning-award-summary .button { padding-left: .35rem; }
+.lightning-controls {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .32rem .55rem;
+  padding: .4rem var(--round-spacing);
+  border-top: 1px solid var(--board-hostLine);
+  background: var(--board-hostFooter);
+  color: var(--board-hostFooterText);
+}
+
+.lightning-controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem; }
+.lightning-controls .button { min-height: 2.12rem; padding: .33rem .55rem; }
+.lightning-controls .button.outline { color: var(--board-hostButtonText); background: var(--board-hostButton); border-color: var(--board-hostLine); }
+.lightning-controls .button.outline:hover { background: color-mix(in srgb, var(--board-hostButton) 90%, var(--board-hostButtonText)); }
+.lightning-controls .button.quiet:hover,
+.lightning-award-summary .button.quiet:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+
+@media (max-width: 660px) {
+  .lightning-round { grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 33%); }
+  .lightning-award { grid-template-columns: minmax(0, 1fr) auto; }
+  .lightning-award .team-photo { width: 1.65rem; height: 1.65rem; grid-column: 1 / -1; }
+  .lightning-team-name { font-size: .85rem; }
+  .lightning-choices { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 460px) {
+  .lightning-editor-item-fields { grid-template-columns: minmax(0, 1fr); }
+  .lightning-controls .button { font-size: .77rem; }
+}

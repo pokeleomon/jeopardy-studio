@@ -1,0 +1,4 @@
+/dist/
+/.preview-data/
+/node_modules/
+/debug.log

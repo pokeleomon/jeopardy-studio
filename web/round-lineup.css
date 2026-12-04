@@ -1,0 +1,28 @@
+.round-lineup-dialog { width: min(49rem, calc(100% - 1.4rem)); }
+.lineup-editor { display: grid; gap: .8rem; max-height: 73dvh; overflow: auto; padding: 1rem; }
+.lineup-list { display: grid; gap: .45rem; padding: 0; margin: 0; list-style: none; }
+.lineup-list > li { border: 1px solid var(--line); padding: .5rem; }
+.lineup-list > li[draggable] { cursor: grab; }
+.lineup-row-main { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .4rem; }
+.lineup-row-main > .field { flex: 1 1 12rem; }
+.lineup-row-actions, .lineup-add, .round-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .35rem; }
+.lineup-add { justify-content: start; }
+.lineup-editor fieldset { display: grid; gap: .45rem; border: 1px solid var(--line); }
+.lineup-editor textarea { width: 100%; min-height: 3rem; resize: vertical; }
+.lineup-editor p { margin: 0; }
+.round-lobby { display: grid; align-content: center; justify-items: center; min-height: min(65dvh, 30rem); padding: 1rem; text-align: center; background: var(--board-stage); color: var(--board-stageText); }
+.round-lobby > div { width: min(100%, 38rem); }
+.round-lobby h2 { margin: .35rem 0 .8rem; font: 400 clamp(2rem, 5vw, 4rem)/1.15 var(--board-font); }
+.round-lobby .round-actions { justify-content: center; margin: 1rem 0; }
+.round-message { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(1.05rem, 2vw, 1.6rem); }
+.private-wagers { display: grid; gap: .55rem; text-align: left; }
+.private-wagers .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, .6fr); gap: .4rem; align-items: center; }
+.private-wagers .field span { display: inline-flex; align-items: center; gap: .4rem; color: inherit; }
+.private-wagers input { min-width: 0; }
+.presentation-mode .round-lobby { flex: 1; min-height: 0; overflow: auto; align-content: safe center; }
+.lineup-board-complete { display: flex; justify-content: center; padding: .3rem; background: var(--board-hostFooter); }
+.lineup-winner { padding: .4rem; text-align: center; font-weight: 700; color: var(--board-stageText); }
+.extra-round-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; padding: .4rem; background: var(--board-hostFooter); color: var(--board-hostFooterText); }
+.workspace-lineup { margin-bottom: .5rem; align-items: end; }
+.workspace-lineup .field { min-width: 8rem; margin-inline-start: auto; }
+.media-box > audio { width: 100%; max-height: 100%; }
