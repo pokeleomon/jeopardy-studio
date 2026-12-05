@@ -14,7 +14,7 @@ There is no account setup. You can use the editor and host with uploaded media o
 2. In the board inspector, set the palette, board colors, category header and row colors, and height ratios. Select a specific tile to give it its own colors, point override, or Daily Double wager.
 3. Select a tile to edit its **Question** and **Answer** slides. Use **Quick Fill** when you already have a list of questions and answers.
 4. Add slides between the question and answer for instructions or extra reveals. Select the slide name to rename it and use its click action to choose whether it advances or returns to the board. The default sequence follows slide order and returns to the board after the last slide.
-5. Add a text box, then drag it or use the arrow keys to move it. Drag its handles to resize it. Select text to use the formatting toolbar, or select the box and press **Delete** to remove it.
+5. Add a text box, then drag it or use the arrow keys to move it. Drag its handles to resize it and select text to use the formatting toolbar. Press **Backspace** or **Delete** to remove selected text boxes or images. If you’re typing inside a box, press **Esc** first to select the box itself.
 6. Use **Check game** before hosting to catch empty clues or missing uploads. Fix the listed items or skip blank clues for that run.
 
 ### Pictures, audio, and video

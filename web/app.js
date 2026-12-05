@@ -149,6 +149,7 @@ function render() {
   const focusedHex = active?.hasAttribute('data-hex');
   const focusedText = active?.dataset?.slideText;
   const focusedTextBox = active?.dataset?.textObject;
+  const focusedMedia = active?.dataset?.media;
   const geometryOpen = root.querySelector('.geometry')?.open;
   const colorSections = new Map([...root.querySelectorAll('[data-section]')].map(section => [section.dataset.section, section.open]));
   const filmScroll = root.querySelector('.film-items')?.scrollTop;
@@ -219,6 +220,7 @@ function render() {
     }
   } else if (focusedText) editableText(focusedText)?.focus({ preventScroll: true });
   else if (focusedTextBox) textWrapper(focusedTextBox)?.focus({ preventScroll: true });
+  else if (focusedMedia) containerForLayer(layerKey('media', focusedMedia))?.focus({ preventScroll: true });
   syncTextToolbar();
   syncDesignSelection();
   updateClock();
@@ -1815,10 +1817,6 @@ root.addEventListener('keydown', event => {
         editableText(wrapper.dataset.textObject).focus({ preventScroll: true });
         return;
       }
-      if (event.key === 'Delete') {
-        event.preventDefault();
-        return clickAction('remove-text-box');
-      }
       const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
       if (direction) {
         event.preventDefault();
@@ -1838,6 +1836,30 @@ root.addEventListener('keydown', event => {
   }
   const item = event.target.closest('[data-media]');
   if (item && ['Enter', ' '].includes(event.key)) { event.preventDefault(); Object.assign(ui, { media: item.dataset.media, textObject: null }); render(); }
+});
+
+document.addEventListener('keydown', event => {
+  if (ui.mode !== 'editor' || ui.modal || event.defaultPrevented || event.repeat || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || !['Backspace', 'Delete'].includes(event.key) ||
+      event.target.closest('input, textarea, select, [contenteditable], dialog')) return;
+
+  const active = slide();
+  if (!active || (!ui.media && !ui.textObject)) return;
+  const primary = ui.media ? layerKey('media', ui.media) : layerKey('text', ui.textObject);
+  const selected = ui.designSelection.has(primary) ? ui.designSelection : new Set([primary]);
+  const layers = slideLayers(active).filter(layer => selected.has(layer.key));
+  if (!layers.length) return;
+
+  event.preventDefault();
+  for (const { kind, id } of layers) {
+    if (kind === 'text') removeSlideTextBox(active, id);
+  }
+  active.media = active.media.filter(item => !selected.has(layerKey('media', item.id)));
+  ui.designSelection.clear();
+  Object.assign(ui, { media: null, textObject: null });
+  requestedFocus = '[data-action="add-text-box"]';
+  markDirty();
+  render();
 });
 
 window.addEventListener('beforeunload', event => {
